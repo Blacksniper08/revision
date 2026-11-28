@@ -1,1 +1,67 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révise+ | Apprends et progresse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Révise+</h1>
+    <p>Apprends. Progresse. Réussis.</p>
+    <div id="xp">⭐ 0 XP</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Choisis ta classe</h2>
+      <select id="classe">
+        <option value="">Sélectionne ta classe</option>
+        <option>CP</option>
+        <option>CE1</option>
+        <option>CE2</option>
+        <option>CM1</option>
+        <option>CM2</option>
+        <option>6e</option>
+        <option>5e</option>
+        <option>4e</option>
+        <option>3e</option>
+        <option>Seconde</option>
+        <option>Première</option>
+        <option>Terminale</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>Choisis une matière</h2>
+      <select id="matiere">
+        <option value="">Sélectionne une matière</option>
+        <option>Mathématiques</option>
+        <option>Français</option>
+        <option>Histoire-Géographie</option>
+        <option>Sciences</option>
+        <option>Anglais</option>
+        <option>Informatique</option>
+      </select>
+    </section>
+
+    <section id="quiz">
+      <h2>Quiz de mathématiques</h2>
+      <p id="question">Combien font 7 × 8 ?</p>
+
+      <div id="reponses">
+        <button onclick="verifier(54)">54</button>
+        <button onclick="verifier(56)">56</button>
+        <button onclick="verifier(64)">64</button>
+      </div>
+
+      <p id="resultat"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
