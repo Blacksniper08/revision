@@ -1,72 +1,23 @@
 
-* {
-  box-sizing: border-box;
-}
+let xp = Number(localStorage.getItem("xp")) || 0;
+let dejaRepondu = false;
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: #f1f5f9;
-}
+const affichageXP = document.getElementById("xp");
+const resultat = document.getElementById("resultat");
 
-header {
-  background: #1e293b;
-  text-align: center;
-  padding: 30px 20px;
-}
+affichageXP.textContent = `⭐ ${xp} XP`;
 
-header h1 {
-  font-size: 40px;
-  color: #60a5fa;
-  margin-bottom: 5px;
-}
+function verifier(reponse) {
+  if (dejaRepondu) return;
 
-#xp {
-  color: #facc15;
-  font-weight: bold;
-  margin-top: 20px;
-}
+  dejaRepondu = true;
 
-main {
-  max-width: 700px;
-  margin: 30px auto;
-  padding: 0 20px;
+  if (reponse === 56) {
+    xp += 10;
+    resultat.textContent = "Bonne réponse ! +10 XP 🎉";
+    localStorage.setItem("xp", xp);
+    affichageXP.textContent = `⭐ ${xp} XP`;
+  } else {
+    resultat.textContent = "Mauvaise réponse. Réessaie au prochain quiz !";
+  }
 }
-
-section {
-  background: #1e293b;
-  padding: 25px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-}
-
-h2 {
-  color: #93c5fd;
-}
-
-select, button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-button {
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-button:hover {
-  background: #1d4ed8;
-}
-
-#resultat {
-  font-weight: bold;
-  margin-top: 15px;
-}
-
