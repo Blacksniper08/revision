@@ -4,64 +4,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Révise+ | Apprends et progresse</title>
+  <meta name="theme-color" content="#0b1120">
+  <title>Révise+ — Apprends et progresse</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header>
-    <h1>Révise+</h1>
-    <p>Apprends. Progresse. Réussis.</p>
-    <div id="xp">⭐ 0 XP</div>
+  <header class="topbar">
+    <a class="logo" href="#" onclick="accueil()">
+      <span class="logo-icon">R+</span>
+      Révise<span>+</span>
+    </a>
+
+    <div class="user-stats">
+      <span>⭐ <strong id="xp">0</strong> XP</span>
+      <span class="level" id="niveau">Niveau 1</span>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h2>Choisis ta classe</h2>
-      <select id="classe">
-        <option value="">Sélectionne ta classe</option>
-        <option>CP</option>
-        <option>CE1</option>
-        <option>CE2</option>
-        <option>CM1</option>
-        <option>CM2</option>
-        <option>6e</option>
-        <option>5e</option>
-        <option>4e</option>
-        <option>3e</option>
-        <option>Seconde</option>
-        <option>Première</option>
-        <option>Terminale</option>
-      </select>
-    </section>
-
-    <section>
-      <h2>Choisis une matière</h2>
-      <select id="matiere">
-        <option value="">Sélectionne une matière</option>
-        <option>Mathématiques</option>
-        <option>Français</option>
-        <option>Histoire-Géographie</option>
-        <option>Sciences</option>
-        <option>Anglais</option>
-        <option>Informatique</option>
-      </select>
-    </section>
-
-    <section id="quiz">
-      <h2>Quiz de mathématiques</h2>
-      <p id="question">Combien font 7 × 8 ?</p>
-
-      <div id="reponses">
-        <button onclick="verifier(54)">54</button>
-        <button onclick="verifier(56)">56</button>
-        <button onclick="verifier(64)">64</button>
+    <section id="accueil" class="page">
+      <div class="hero">
+        <span class="eyebrow">TON ESPACE DE RÉVISION</span>
+        <h1>Apprends.<br><span>Progresse.</span> Réussis.</h1>
+        <p>Révise à ton rythme, entraîne-toi et gagne des points en apprenant.</p>
       </div>
 
-      <p id="resultat"></p>
+      <section class="progress-card">
+        <div class="progress-heading">
+          <div>
+            <span class="muted">TA PROGRESSION</span>
+            <h2 id="xp-total">0 XP</h2>
+          </div>
+          <span class="level" id="niveau-card">Niveau 1</span>
+        </div>
+
+        <div class="progress-bar">
+          <div id="progression"></div>
+        </div>
+        <p id="progression-texte">100 XP avant le niveau suivant</p>
+      </section>
+
+      <section class="selection">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ÉTAPE 1</span>
+            <h2>Choisis ta classe</h2>
+          </div>
+        </div>
+
+        <div class="classes" id="classes"></div>
+      </section>
+
+      <section class="selection">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ÉTAPE 2</span>
+            <h2>Choisis une matière</h2>
+          </div>
+        </div>
+
+        <div class="subjects" id="matieres">
+          <p class="muted">Sélectionne d'abord ta classe.</p>
+        </div>
+      </section>
+
+      <section class="selection" id="chapitres-section" hidden>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ÉTAPE 3</span>
+            <h2>Choisis un chapitre</h2>
+          </div>
+        </div>
+
+        <div id="chapitres" class="chapters"></div>
+      </section>
+    </section>
+
+    <section id="revision" class="page" hidden>
+      <button class="back-button" onclick="accueil()">← Retour à l'accueil</button>
+
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span id="quiz-matiere" class="eyebrow"></span>
+          <span id="quiz-compteur" class="muted"></span>
+        </div>
+
+        <h1 id="quiz-titre"></h1>
+
+        <div class="progress-bar">
+          <div id="quiz-progression"></div>
+        </div>
+
+        <div id="quiz-contenu"></div>
+
+        <p id="quiz-resultat" aria-live="polite"></p>
+
+        <button id="quiz-suivant" class="primary-button" onclick="suivante()" hidden>
+          Question suivante →
+        </button>
+      </div>
     </section>
   </main>
+
+  <footer>
+    <p>Révise+ · Apprendre devient un jeu.</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
-
