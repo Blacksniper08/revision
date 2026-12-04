@@ -2,115 +2,236 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1120">
-  <title>Révise+ — Apprends et progresse</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM | Daily Quest</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080b16;
+  color:#e8edff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:25px;
+  border-bottom:1px solid #252c48;
+  text-align:center;
+}
+h1{color:#8c78ff;letter-spacing:5px}
+main{max-width:950px;margin:30px auto;padding:15px}
+.panel{
+  background:#11182b;
+  border:1px solid #303b61;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat{text-align:center}
+.stat strong{display:block;color:#9c8bff;font-size:25px}
+input,select,button{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #39466e;
+  background:#0b1120;
+  color:white;
+}
+input{width:100%;margin-bottom:10px}
+button{
+  background:#7058df;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:#927eff}
+.form{
+  display:grid;
+  grid-template-columns:1fr 130px 130px;
+  gap:10px;
+}
+.progress{
+  height:12px;
+  background:#252c48;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+.bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#6956ed,#35cfff);
+  transition:.3s;
+}
+.quest{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  margin-top:10px;
+  background:#19233b;
+  border-radius:9px;
+}
+.quest.done{opacity:.45}
+.quest.done span{text-decoration:line-through}
+.quest span{flex:1}
+.quest small{color:#9eafff}
+.delete{background:#a33b55;padding:8px}
+@media(max-width:600px){
+  .form{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 <body>
-  <header class="topbar">
-    <a class="logo" href="#" onclick="accueil()">
-      <span class="logo-icon">R+</span>
-      Révise<span>+</span>
-    </a>
+<header>
+  <h1>SYSTEM</h1>
+  <p>YOUR DAILY QUEST BEGINS</p>
+</header>
 
-    <div class="user-stats">
-      <span>⭐ <strong id="xp">0</strong> XP</span>
-      <span class="level" id="niveau">Niveau 1</span>
+<main>
+  <section class="panel">
+    <h2>PLAYER STATUS</h2>
+    <div class="stats">
+      <div class="stat">LEVEL<strong id="level">1</strong></div>
+      <div class="stat">RANK<strong id="rank">E</strong></div>
+      <div class="stat">TOTAL XP<strong id="xp">0</strong></div>
     </div>
-  </header>
+    <p id="progressText">0 / 100 XP</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+  </section>
 
-  <main>
-    <section id="accueil" class="page">
-      <div class="hero">
-        <span class="eyebrow">TON ESPACE DE RÉVISION</span>
-        <h1>Apprends.<br><span>Progresse.</span> Réussis.</h1>
-        <p>Révise à ton rythme, entraîne-toi et gagne des points en apprenant.</p>
-      </div>
+  <section class="panel">
+    <h2>DAILY MISSIONS</h2>
+    <div class="form">
+      <input id="task" placeholder="Nouvelle mission...">
+      <input id="time" type="time">
+      <select id="difficulty">
+        <option value="10">Facile · 10 XP</option>
+        <option value="25">Normal · 25 XP</option>
+        <option value="50">Difficile · 50 XP</option>
+      </select>
+    </div>
+    <button onclick="addTask()">+ ADD MISSION</button>
+    <div id="tasks"></div>
+  </section>
 
-      <section class="progress-card">
-        <div class="progress-heading">
-          <div>
-            <span class="muted">TA PROGRESSION</span>
-            <h2 id="xp-total">0 XP</h2>
-          </div>
-          <span class="level" id="niveau-card">Niveau 1</span>
-        </div>
+  <section class="panel">
+    <h2>DAILY REPORT</h2>
+    <p>Missions accomplies : <strong id="completed">0</strong></p>
+    <p>XP gagné aujourd'hui : <strong id="todayXP">0</strong></p>
+    <button onclick="resetDay()">Nouvelle journée</button>
+  </section>
+</main>
 
-        <div class="progress-bar">
-          <div id="progression"></div>
-        </div>
-        <p id="progression-texte">100 XP avant le niveau suivant</p>
-      </section>
+<script>
+let data=JSON.parse(localStorage.getItem("system"))||{
+  xp:0,tasks:[],date:new Date().toDateString()
+};
 
-      <section class="selection">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">ÉTAPE 1</span>
-            <h2>Choisis ta classe</h2>
-          </div>
-        </div>
+function save(){
+  localStorage.setItem("system",JSON.stringify(data));
+}
 
-        <div class="classes" id="classes"></div>
-      </section>
+function addTask(){
+  const name=document.getElementById("task").value.trim();
+  if(!name)return;
+  data.tasks.push({
+    name,
+    time:document.getElementById("time").value,
+    xp:Number(document.getElementById("difficulty").value),
+    done:false
+  });
+  document.getElementById("task").value="";
+  save();
+  render();
+}
 
-      <section class="selection">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">ÉTAPE 2</span>
-            <h2>Choisis une matière</h2>
-          </div>
-        </div>
+function toggleTask(i){
+  const t=data.tasks[i];
+  if(t.done){
+    t.done=false;
+    data.xp-=t.xp;
+  }else{
+    t.done=true;
+    data.xp+=t.xp;
+  }
+  save();
+  render();
+}
 
-        <div class="subjects" id="matieres">
-          <p class="muted">Sélectionne d'abord ta classe.</p>
-        </div>
-      </section>
+function removeTask(i){
+  if(data.tasks[i].done)data.xp-=data.tasks[i].xp;
+  data.tasks.splice(i,1);
+  save();
+  render();
+}
 
-      <section class="selection" id="chapitres-section" hidden>
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">ÉTAPE 3</span>
-            <h2>Choisis un chapitre</h2>
-          </div>
-        </div>
+function resetDay(){
+  if(!confirm("Commencer une nouvelle journée ?"))return;
+  data.tasks=[];
+  data.date=new Date().toDateString();
+  save();
+  render();
+}
 
-        <div id="chapitres" class="chapters"></div>
-      </section>
-    </section>
+function render(){
+  const level=Math.floor(data.xp/100)+1;
+  const currentXP=data.xp%100;
+  const ranks=["E","D","C","B","A","S"];
+  const rank=ranks[Math.min(5,Math.floor((level-1)/5))];
 
-    <section id="revision" class="page" hidden>
-      <button class="back-button" onclick="accueil()">← Retour à l'accueil</button>
+  document.getElementById("level").textContent=level;
+  document.getElementById("rank").textContent=rank;
+  document.getElementById("xp").textContent=data.xp;
+  document.getElementById("progressText").textContent=
+    currentXP+" / 100 XP";
+  document.getElementById("bar").style.width=currentXP+"%";
 
-      <div class="quiz-card">
-        <div class="quiz-header">
-          <span id="quiz-matiere" class="eyebrow"></span>
-          <span id="quiz-compteur" class="muted"></span>
-        </div>
+  const list=document.getElementById("tasks");
+  list.innerHTML="";
+  let completed=0,todayXP=0;
 
-        <h1 id="quiz-titre"></h1>
+  data.tasks.forEach((t,i)=>{
+    if(t.done){completed++;todayXP+=t.xp}
+    const div=document.createElement("div");
+    div.className="quest"+(t.done?" done":"");
 
-        <div class="progress-bar">
-          <div id="quiz-progression"></div>
-        </div>
+    const check=document.createElement("input");
+    check.type="checkbox";
+    check.checked=t.done;
+    check.style.width="20px";
+    check.onclick=()=>toggleTask(i);
 
-        <div id="quiz-contenu"></div>
+    const span=document.createElement("span");
+    span.textContent=(t.time?t.time+" · ":"")+t.name;
 
-        <p id="quiz-resultat" aria-live="polite"></p>
+    const xp=document.createElement("small");
+    xp.textContent="+"+t.xp+" XP";
 
-        <button id="quiz-suivant" class="primary-button" onclick="suivante()" hidden>
-          Question suivante →
-        </button>
-      </div>
-    </section>
-  </main>
+    const del=document.createElement("button");
+    del.className="delete";
+    del.textContent="X";
+    del.onclick=()=>removeTask(i);
 
-  <footer>
-    <p>Révise+ · Apprendre devient un jeu.</p>
-  </footer>
+    div.append(check,span,xp,del);
+    list.appendChild(div);
+  });
 
-  <script src="script.js"></script>
+  document.getElementById("completed").textContent=completed;
+  document.getElementById("todayXP").textContent=todayXP;
+}
+
+if(data.date!==new Date().toDateString()){
+  data.tasks=[];
+  data.date=new Date().toDateString();
+  save();
+}
+render();
+</script>
 </body>
 </html>
