@@ -3,235 +3,338 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SYSTEM | Daily Quest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>SYSTEM 3.0 — Hunter Protocol</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#080b16;
-  color:#e8edff;
-  font-family:Arial,sans-serif;
-}
-header{
-  padding:25px;
-  border-bottom:1px solid #252c48;
-  text-align:center;
-}
-h1{color:#8c78ff;letter-spacing:5px}
-main{max-width:950px;margin:30px auto;padding:15px}
-.panel{
-  background:#11182b;
-  border:1px solid #303b61;
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:20px;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.stat{text-align:center}
-.stat strong{display:block;color:#9c8bff;font-size:25px}
-input,select,button{
-  padding:12px;
-  border-radius:8px;
-  border:1px solid #39466e;
-  background:#0b1120;
-  color:white;
-}
-input{width:100%;margin-bottom:10px}
-button{
-  background:#7058df;
-  border:0;
-  cursor:pointer;
-  font-weight:bold;
-}
-button:hover{background:#927eff}
-.form{
-  display:grid;
-  grid-template-columns:1fr 130px 130px;
-  gap:10px;
-}
-.progress{
-  height:12px;
-  background:#252c48;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:12px;
-}
-.bar{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#6956ed,#35cfff);
-  transition:.3s;
-}
-.quest{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px;
-  margin-top:10px;
-  background:#19233b;
-  border-radius:9px;
-}
-.quest.done{opacity:.45}
-.quest.done span{text-decoration:line-through}
-.quest span{flex:1}
-.quest small{color:#9eafff}
-.delete{background:#a33b55;padding:8px}
-@media(max-width:600px){
-  .form{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-}
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#15243a;--line:#263c59;--text:#eaf3ff;--muted:#91a7c2;--cyan:#62d6ff;--violet:#9b83ff;--green:#63e2b4;--red:#ff758b;--gold:#ffc978}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#17294a 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#09111eea;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:900;letter-spacing:5px;color:var(--cyan);font-size:21px}.logo small{font-size:10px;color:var(--muted);letter-spacing:2px;margin-left:10px}
+.header-right{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:12px}.clock{font-variant-numeric:tabular-nums;color:var(--text);font-size:18px;font-weight:700}
+.shell{max-width:1450px;margin:auto;display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}
+aside{border-right:1px solid var(--line);padding:22px 13px;background:#0a1220}
+.navbtn{width:100%;text-align:left;background:transparent;color:var(--muted);border:1px solid transparent;padding:13px;border-radius:9px;margin:3px 0}
+.navbtn:hover,.navbtn.active{background:#15243a;border-color:#294765;color:var(--cyan)}
+main{padding:28px;min-width:0}.page{display:none}.page.active{display:block}
+h1{font-size:27px;margin:0 0 7px}h2{font-size:16px;margin:0 0 15px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#111d30,#0e1727);border:1px solid var(--line);border-radius:14px;padding:19px;margin:16px 0;box-shadow:0 10px 30px #0002}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.stat-label{font-size:10px;letter-spacing:1.6px;color:var(--muted)}.stat-value{font-size:28px;font-weight:800;color:var(--cyan);margin-top:8px}
+.level{font-size:39px;font-weight:900;color:var(--violet)}.rank{font-size:20px;font-weight:900;color:var(--gold)}
+.progress{height:9px;background:#24344b;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .25s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row.wrap{flex-wrap:wrap}
+.btn{border:1px solid #38577a;background:#1a2c46;color:var(--text);padding:10px 14px;border-radius:8px}.btn.primary{background:linear-gradient(100deg,#6253c8,#247eaa);border:0;font-weight:700}.btn.danger{background:#3a1c2b;border-color:#71354b;color:#ffafbd}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;background:#0b1422;color:var(--text);border:1px solid #304762;border-radius:8px;padding:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:9px;align-items:end}.field{min-width:0}
+.quest,.event,.skill{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid #263d5a;border-radius:10px;padding:12px;margin:9px 0}
+.quest.done{opacity:.48}.quest.done .qname{text-decoration:line-through}.qname{flex:1;min-width:0;overflow-wrap:anywhere}.xp{font-size:12px;color:var(--cyan);white-space:nowrap}
+.check{width:19px;height:19px;accent-color:var(--cyan)}.tag{font-size:10px;border:1px solid #385778;color:var(--cyan);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.message{background:#14263c;border-left:3px solid var(--cyan);padding:14px;border-radius:7px;line-height:1.5}
+.skill{display:block}.skill-top{display:flex;justify-content:space-between;gap:10px}.skill .progress{height:6px}
+.auth-wrap{max-width:480px;margin:7vh auto}.auth-wrap .panel{padding:25px}.auth-tabs{display:flex;gap:8px;margin-bottom:16px}
+.note{font-size:12px;color:var(--muted);line-height:1.55}.status{font-size:11px;color:var(--green)}
+#toast{position:fixed;bottom:20px;right:20px;background:#172b43;border:1px solid var(--cyan);padding:13px 17px;border-radius:9px;display:none;z-index:20;max-width:90vw}
+#app{display:none}.empty{color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:7px} .navbtn{width:auto;white-space:nowrap;margin:0 3px;padding:10px}main{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:1fr 1fr}.form .field:first-child{grid-column:span 2}header{padding:0 14px}.logo small{display:none}}
+@media(max-width:480px){.grid,.grid2{grid-template-columns:1fr}.header-right{gap:7px}.clock{font-size:15px}.panel{padding:15px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>SYSTEM</h1>
-  <p>YOUR DAILY QUEST BEGINS</p>
+ <div class="logo">SYSTEM <small>HUNTER PROTOCOL 3.0</small></div>
+ <div class="header-right"><span id="cloudStatus">MODE LOCAL</span><span class="clock" id="clock">--:--:--</span><button class="btn" id="logoutBtn" style="display:none">Déconnexion</button></div>
 </header>
 
+<section id="authView" class="auth-wrap">
+ <div class="panel">
+  <div class="logo" style="margin-bottom:8px">SYSTEM ACCESS</div>
+  <h1 style="font-size:22px">Identité Hunter</h1>
+  <p class="note">Connecte-toi pour synchroniser ta progression. Tu peux aussi utiliser le mode local sans compte.</p>
+  <div class="auth-tabs"><button class="btn primary" id="loginTab">Connexion</button><button class="btn" id="signupTab">Créer un compte</button></div>
+  <form id="authForm">
+   <div class="field" style="margin-bottom:12px"><label>Adresse e-mail</label><input id="email" type="email" required autocomplete="email" placeholder="hunter@email.com"></div>
+   <div class="field" style="margin-bottom:14px"><label>Mot de passe</label><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="8 caractères minimum"></div>
+   <button class="btn primary" style="width:100%" id="authSubmit">Se connecter</button>
+  </form>
+  <p id="authMsg" class="note" role="status"></p>
+  <button class="btn" id="localBtn" style="width:100%;margin-top:8px">Continuer en mode local</button>
+  <details style="margin-top:18px">
+   <summary class="note">Configuration du compte cloud (Supabase)</summary>
+   <p class="note">À remplir après avoir créé ton projet Supabase et exécuté le fichier schema.sql.</p>
+   <label>URL du projet</label><input id="sbUrl" placeholder="https://xxxx.supabase.co">
+   <label style="margin-top:9px">Clé publishable / anon</label><input id="sbKey" placeholder="sb_publishable_... ou anon key">
+   <button class="btn" id="saveConfig" style="margin-top:10px">Enregistrer la configuration</button>
+  </details>
+ </div>
+</section>
+
+<div id="app">
+<div class="shell">
+<aside>
+ <button class="navbtn active" data-page="dashboard">◈ Vue générale</button>
+ <button class="navbtn" data-page="quests">⚔ Quêtes</button>
+ <button class="navbtn" data-page="planner">▤ Planning</button>
+ <button class="navbtn" data-page="skills">✧ Compétences</button>
+ <button class="navbtn" data-page="profile">♙ Profil</button>
+ <button class="navbtn" data-page="settings">⚙ Paramètres</button>
+</aside>
 <main>
-  <section class="panel">
-    <h2>PLAYER STATUS</h2>
-    <div class="stats">
-      <div class="stat">LEVEL<strong id="level">1</strong></div>
-      <div class="stat">RANK<strong id="rank">E</strong></div>
-      <div class="stat">TOTAL XP<strong id="xp">0</strong></div>
-    </div>
-    <p id="progressText">0 / 100 XP</p>
-    <div class="progress"><div class="bar" id="bar"></div></div>
-  </section>
+<section class="page active" id="dashboard">
+ <p class="tiny" id="dateLabel"></p><h1>Bienvenue, Hunter.</h1><p class="muted">Ton quotidien. Tes missions. Ta progression.</p>
+ <div class="panel">
+  <div class="row"><div><div class="stat-label">NIVEAU GLOBAL</div><div class="level" id="globalLevel">1</div></div><div style="text-align:right"><div class="stat-label">RANG</div><div class="rank" id="globalRank">E</div></div></div>
+  <div class="progress"><div class="bar" id="globalBar"></div></div><div class="row tiny"><span id="globalProgress">0 / 100 XP</span><span id="globalTotal">0 XP total</span></div>
+ </div>
+ <div class="grid">
+  <div class="panel"><div class="stat-label">QUÊTES TERMINÉES</div><div class="stat-value" id="doneToday">0</div></div>
+  <div class="panel"><div class="stat-label">XP NET AUJOURD'HUI</div><div class="stat-value" id="xpToday">0</div></div>
+  <div class="panel"><div class="stat-label">DETTE XP</div><div class="stat-value" id="debtValue" style="color:var(--red)">0</div></div>
+ </div>
+ <div class="panel"><h2>◈ SYSTEM ASSISTANT</h2><div class="message" id="assistantMessage">Analyse de ton profil...</div><p class="tiny" style="margin-top:10px">Assistant local à règles : aucune donnée envoyée à une IA externe.</p></div>
+ <div class="panel"><div class="row"><h2>Quêtes du jour</h2><button class="btn" data-goto="quests">Toutes les quêtes →</button></div><div id="dashQuests"></div></div>
+ <div class="panel"><h2>Prochaine activité</h2><div id="nextEvent" class="empty">Aucune activité planifiée.</div></div>
+</section>
 
-  <section class="panel">
-    <h2>DAILY MISSIONS</h2>
-    <div class="form">
-      <input id="task" placeholder="Nouvelle mission...">
-      <input id="time" type="time">
-      <select id="difficulty">
-        <option value="10">Facile · 10 XP</option>
-        <option value="25">Normal · 25 XP</option>
-        <option value="50">Difficile · 50 XP</option>
-      </select>
-    </div>
-    <button onclick="addTask()">+ ADD MISSION</button>
-    <div id="tasks"></div>
-  </section>
+<section class="page" id="quests">
+ <h1>Quest Board</h1><p class="muted">Les quêtes quotidiennes sont renouvelées automatiquement. Les quêtes personnelles restent sous ton contrôle.</p>
+ <div class="panel"><h2>Créer une quête personnelle</h2>
+  <div class="form">
+   <div class="field"><label>Mission</label><input id="qName" placeholder="Ex. Terminer mon TP réseau"></div>
+   <div class="field"><label>XP global</label><select id="qXP"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></div>
+   <div class="field"><label>Compétence</label><select id="qSkill"></select></div>
+   <div class="field"><label>Échéance</label><input id="qTime" type="time"></div>
+   <button class="btn primary" id="addQuest">Ajouter</button>
+  </div>
+ </div>
+ <div class="panel"><div class="row"><h2>Daily Quests</h2><span class="tag">AUTO · JOURNALIER</span></div><div id="dailyList"></div></div>
+ <div class="panel"><h2>Quêtes personnelles</h2><div id="customList"></div></div>
+</section>
 
-  <section class="panel">
-    <h2>DAILY REPORT</h2>
-    <p>Missions accomplies : <strong id="completed">0</strong></p>
-    <p>XP gagné aujourd'hui : <strong id="todayXP">0</strong></p>
-    <button onclick="resetDay()">Nouvelle journée</button>
-  </section>
-</main>
+<section class="page" id="planner">
+ <h1>Planning</h1><p class="muted">Organise tes cours, tes activités et tes objectifs horaires.</p>
+ <div class="panel"><h2>Ajouter un événement</h2><div class="form">
+  <div class="field"><label>Événement</label><input id="eName" placeholder="Cours, sport, rendez-vous..."></div>
+  <div class="field"><label>Heure</label><input id="eTime" type="time"></div>
+  <div class="field"><label>Catégorie</label><select id="eType"><option>Cours</option><option>Sport</option><option>Travail</option><option>Personnel</option><option>Pause</option></select></div>
+  <div class="field"><label>Date</label><input id="eDate" type="date"></div><button class="btn primary" id="addEvent">Ajouter</button>
+ </div></div>
+ <div class="panel"><h2>Programme</h2><div id="eventList"></div></div>
+</section>
 
+<section class="page" id="skills">
+ <h1>Arbre de compétences</h1><p class="muted">Les niveaux de compétence progressent indépendamment du niveau global.</p>
+ <div class="panel"><h2>Ajouter une compétence</h2><div class="form" style="grid-template-columns:2fr auto">
+  <div class="field"><label>Nom de la compétence</label><input id="skillName" placeholder="Ex. Photographie, dessin, Linux..."></div><button class="btn primary" id="addSkill">Créer</button>
+ </div></div>
+ <div class="grid2" id="skillList"></div>
+</section>
+
+<section class="page" id="profile">
+ <h1>Hunter Profile</h1>
+ <div class="panel"><div class="row"><div><div class="stat-label">PLAYER LEVEL</div><div class="level" id="profileLevel">1</div></div><div style="text-align:right"><div class="stat-label">HUNTER RANK</div><div class="rank" id="profileRank">E</div></div></div><p class="muted" id="profileTitle">Hunter débutant</p><div class="progress"><div class="bar" id="profileBar"></div></div><p class="tiny" id="profileXP"></p></div>
+ <div class="grid"><div class="panel"><div class="stat-label">XP TOTAL</div><div class="stat-value" id="pXP">0</div></div><div class="panel"><div class="stat-label">QUÊTES VALIDÉES</div><div class="stat-value" id="pDone">0</div></div><div class="panel"><div class="stat-label">JOURS SUIVIS</div><div class="stat-value" id="pDays">1</div></div></div>
+ <div class="panel"><h2>Historique</h2><div id="historyList"></div></div>
+</section>
+
+<section class="page" id="settings">
+ <h1>Paramètres</h1><p class="muted">Gestion du profil et des données.</p>
+ <div class="panel"><h2>Compte</h2><p id="accountLabel" class="muted">Mode local</p><button class="btn" id="syncNow">Synchroniser maintenant</button></div>
+ <div class="panel"><h2>Gestion des données</h2><p class="note">Exporter une copie JSON de ta progression ou importer une sauvegarde précédente.</p><div class="row wrap"><button class="btn" id="exportData">Exporter mes données</button><label class="btn" style="cursor:pointer">Importer une sauvegarde<input type="file" id="importData" accept="application/json" hidden></label><button class="btn danger" id="resetData">Réinitialiser mes données</button></div></div>
+ <div class="panel"><h2>Confidentialité</h2><p class="note">En mode local, les données restent dans ce navigateur. En mode cloud, elles sont associées à ton compte et protégées par les règles RLS du projet Supabase. N'ajoute jamais de clé secrète ou service_role dans cette page.</p></div>
+</section>
+</main></div></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let data=JSON.parse(localStorage.getItem("system"))||{
-  xp:0,tasks:[],date:new Date().toDateString()
-};
-
-function save(){
-  localStorage.setItem("system",JSON.stringify(data));
+/* SYSTEM 3.0 — client-side app. Only the Supabase publishable/anon key belongs here. */
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const uid=()=>crypto.randomUUID();
+const DEFAULT_SKILLS=[
+ {id:'discipline',name:'Discipline',xp:0,base:true},
+ {id:'informatique',name:'Informatique',xp:0,base:true},
+ {id:'force',name:'Force',xp:0,base:true},
+ {id:'connaissances',name:'Connaissances',xp:0,base:true},
+ {id:'cuisine',name:'Cuisine',xp:0,base:true}
+];
+const DAILY_POOL=[
+ {name:'Préparer son programme du jour',xp:10,penalty:5,skill:'discipline'},
+ {name:'Avancer sur un cours ou une révision',xp:25,penalty:10,skill:'connaissances'},
+ {name:'Ranger son espace de travail',xp:10,penalty:5,skill:'discipline'},
+ {name:'Faire une activité physique adaptée',xp:25,penalty:10,skill:'force'},
+ {name:'Pratiquer une compétence personnelle',xp:25,penalty:10,skill:'connaissances'},
+ {name:'Avancer sur un projet informatique',xp:25,penalty:10,skill:'informatique'},
+ {name:'Préparer les affaires du lendemain',xp:10,penalty:5,skill:'discipline'},
+ {name:'Préparer un repas ou apprendre une recette',xp:25,penalty:10,skill:'cuisine'}
+];
+const blank=()=>({version:3,day:today(),xp:0,debt:0,skills:structuredClone(DEFAULT_SKILLS),daily:makeDaily(today()),custom:[],events:[],history:[],totalDone:0});
+function makeDaily(day){
+ let seed=Number(day.replaceAll('-',''))||1, arr=[];
+ for(let i=0;i<4;i++){let t=DAILY_POOL[(seed+i*3)%DAILY_POOL.length];arr.push({id:day+'-'+i,...t,done:false,net:0,paid:0})}
+ return arr;
 }
-
-function addTask(){
-  const name=document.getElementById("task").value.trim();
-  if(!name)return;
-  data.tasks.push({
-    name,
-    time:document.getElementById("time").value,
-    xp:Number(document.getElementById("difficulty").value),
-    done:false
-  });
-  document.getElementById("task").value="";
-  save();
-  render();
+let state;try{state=JSON.parse(localStorage.getItem('system3-data'))||blank()}catch{state=blank()}
+let supa=null,user=null,authMode='login',syncBusy=false;
+const cfg=()=>({url:localStorage.getItem('system3-url')||'',key:localStorage.getItem('system3-key')||''});
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function localSave(){localStorage.setItem('system3-data',JSON.stringify(state))}
+function level(xp){return Math.floor(Math.max(0,xp)/100)+1}
+function rank(){let l=level(state.xp);return l>=26?'S':l>=21?'A':l>=16?'B':l>=11?'C':l>=6?'D':'E'}
+function skillLevel(s){return level(s.xp||0)}
+function skillById(id){return state.skills.find(s=>s.id===id)||state.skills[0]}
+function applyGain(q){
+ const globalPaid=Math.min(state.debt,q.xp);state.debt-=globalPaid;
+ q.paid=globalPaid;q.net=q.xp-globalPaid;state.xp+=q.net;
+ const sk=skillById(q.skill);if(sk)sk.xp=(sk.xp||0)+q.xp;
 }
-
-function toggleTask(i){
-  const t=data.tasks[i];
-  if(t.done){
-    t.done=false;
-    data.xp-=t.xp;
-  }else{
-    t.done=true;
-    data.xp+=t.xp;
-  }
-  save();
-  render();
+function reverseGain(q){
+ state.xp=Math.max(0,state.xp-(q.net||0));state.debt+=q.paid||0;
+ const sk=skillById(q.skill);if(sk)sk.xp=Math.max(0,(sk.xp||0)-q.xp);
 }
-
-function removeTask(i){
-  if(data.tasks[i].done)data.xp-=data.tasks[i].xp;
-  data.tasks.splice(i,1);
-  save();
-  render();
+function checkDay(){
+ if(state.day===today())return;
+ const missed=(state.daily||[]).filter(q=>!q.done);
+ const penalty=missed.reduce((n,q)=>n+(q.penalty||0),0);
+ state.debt+=penalty;
+ state.history.unshift({date:state.day,done:state.daily.filter(q=>q.done).length,xp:state.daily.filter(q=>q.done).reduce((n,q)=>n+(q.net||0),0),penalty});
+ state.history=state.history.slice(0,60);
+ state.day=today();state.daily=makeDaily(state.day);
+ // Daily quests refresh. Personal quests remain and are not penalized.
+ localSave();
+ if(penalty)toast('SYSTEM : '+penalty+' XP de pénalité ajoutés.');
 }
-
-function resetDay(){
-  if(!confirm("Commencer une nouvelle journée ?"))return;
-  data.tasks=[];
-  data.date=new Date().toDateString();
-  save();
-  render();
+function addQuest(){
+ const name=$('qName').value.trim();if(!name)return toast('Donne un nom à ta quête.');
+ state.custom.push({id:uid(),name,xp:Number($('qXP').value),skill:$('qSkill').value,time:$('qTime').value,done:false,net:0,paid:0});
+ $('qName').value='';$('qTime').value='';persist();render();
 }
-
+function toggleQuest(type,id){
+ let list=type==='daily'?state.daily:state.custom,q=list.find(x=>x.id===id);if(!q)return;
+ if(q.done){reverseGain(q);q.done=false;q.net=0;q.paid=0;toast('Validation annulée.')}
+ else{applyGain(q);q.done=true;state.totalDone++;toast('Quête validée : +'+q.net+' XP net.')}
+ persist();render();
+}
+function deleteCustom(id){let q=state.custom.find(x=>x.id===id);if(q?.done)reverseGain(q);state.custom=state.custom.filter(x=>x.id!==id);persist();render()}
+function addSkill(){
+ let name=$('skillName').value.trim();if(!name)return;
+ if(state.skills.some(s=>s.name.toLowerCase()===name.toLowerCase()))return toast('Cette compétence existe déjà.');
+ state.skills.push({id:uid(),name,xp:0,base:false});$('skillName').value='';persist();render();
+}
+function addEvent(){
+ let name=$('eName').value.trim();if(!name)return;
+ state.events.push({id:uid(),name,time:$('eTime').value,date:$('eDate').value||today(),type:$('eType').value});
+ $('eName').value='';$('eTime').value='';persist();render();
+}
+function removeEvent(id){state.events=state.events.filter(e=>e.id!==id);persist();render()}
+function questNode(q,type){
+ let d=document.createElement('div');d.className='quest'+(q.done?' done':'');
+ let c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=!!q.done;c.onchange=()=>toggleQuest(type,q.id);
+ let n=document.createElement('div');n.className='qname';n.textContent=(q.time?q.time+' · ':'')+q.name;
+ let sk=document.createElement('span');sk.className='tag';sk.textContent=skillById(q.skill)?.name||'Général';
+ let xp=document.createElement('span');xp.className='xp';xp.textContent='+'+q.xp+' XP';
+ d.append(c,n,sk,xp);
+ if(type==='custom'){let b=document.createElement('button');b.className='btn danger';b.textContent='×';b.onclick=()=>deleteCustom(q.id);d.append(b)}
+ return d;
+}
+function assistantText(){
+ const pending=state.daily.filter(q=>!q.done), done=state.daily.length-pending.length;
+ const now=new Date(), upcoming=state.events.filter(e=>e.date===today()&&e.time).sort((a,b)=>a.time.localeCompare(b.time)).find(e=>e.time>=now.toTimeString().slice(0,5));
+ const weakest=[...state.skills].sort((a,b)=>(a.xp||0)-(b.xp||0))[0];
+ if(state.debt>0)return 'Tu as '+state.debt+' XP de dette. Les prochaines quêtes validées rembourseront automatiquement cette dette avant de créditer ton XP global.';
+ if(upcoming)return 'Prochaine activité : « '+upcoming.name+' » à '+upcoming.time+'. Garde un peu de marge avant cet horaire.';
+ if(pending.length===0)return 'Toutes tes quêtes quotidiennes sont terminées. Tu peux avancer sur une quête personnelle ou préparer demain.';
+ if(done===0)return 'Commence par une mission courte : « '+pending.slice().sort((a,b)=>a.xp-b.xp)[0].name+' ». Un premier accomplissement lance ta journée.';
+ return 'Tu as terminé '+done+' quête(s) sur '+state.daily.length+'. Il t’en reste '+pending.length+'. Une compétence peu développée actuellement : '+(weakest?.name||'aucune')+'.';
+}
 function render(){
-  const level=Math.floor(data.xp/100)+1;
-  const currentXP=data.xp%100;
-  const ranks=["E","D","C","B","A","S"];
-  const rank=ranks[Math.min(5,Math.floor((level-1)/5))];
-
-  document.getElementById("level").textContent=level;
-  document.getElementById("rank").textContent=rank;
-  document.getElementById("xp").textContent=data.xp;
-  document.getElementById("progressText").textContent=
-    currentXP+" / 100 XP";
-  document.getElementById("bar").style.width=currentXP+"%";
-
-  const list=document.getElementById("tasks");
-  list.innerHTML="";
-  let completed=0,todayXP=0;
-
-  data.tasks.forEach((t,i)=>{
-    if(t.done){completed++;todayXP+=t.xp}
-    const div=document.createElement("div");
-    div.className="quest"+(t.done?" done":"");
-
-    const check=document.createElement("input");
-    check.type="checkbox";
-    check.checked=t.done;
-    check.style.width="20px";
-    check.onclick=()=>toggleTask(i);
-
-    const span=document.createElement("span");
-    span.textContent=(t.time?t.time+" · ":"")+t.name;
-
-    const xp=document.createElement("small");
-    xp.textContent="+"+t.xp+" XP";
-
-    const del=document.createElement("button");
-    del.className="delete";
-    del.textContent="X";
-    del.onclick=()=>removeTask(i);
-
-    div.append(check,span,xp,del);
-    list.appendChild(div);
-  });
-
-  document.getElementById("completed").textContent=completed;
-  document.getElementById("todayXP").textContent=todayXP;
+ checkDay();
+ $('globalLevel').textContent=level(state.xp);$('globalRank').textContent=rank();
+ $('globalBar').style.width=(state.xp%100)+'%';$('globalProgress').textContent=(state.xp%100)+' / 100 XP';$('globalTotal').textContent=state.xp+' XP total';
+ let all=[...state.daily,...state.custom],done=all.filter(q=>q.done);
+ $('doneToday').textContent=done.length;$('xpToday').textContent=done.reduce((n,q)=>n+(q.net||0),0);$('debtValue').textContent=state.debt+' XP';
+ $('assistantMessage').textContent=assistantText();
+ $('dashQuests').replaceChildren(...state.daily.slice(0,3).map(q=>questNode(q,'daily')));
+ $('dailyList').replaceChildren(...state.daily.map(q=>questNode(q,'daily')));
+ $('customList').replaceChildren(...(state.custom.length?state.custom.map(q=>questNode(q,'custom')):[empty('Aucune quête personnelle pour le moment.')]));
+ $('qSkill').replaceChildren(...state.skills.map(s=>new Option(s.name,s.id)));
+ $('skillList').replaceChildren(...state.skills.map(s=>{
+  let d=document.createElement('div');d.className='panel skill';
+  let top=document.createElement('div');top.className='skill-top';
+  let name=document.createElement('strong');name.textContent=s.name;
+  let lv=document.createElement('span');lv.className='tag';lv.textContent='LVL '+skillLevel(s);
+  top.append(name,lv);
+  let p=document.createElement('div');p.className='progress';let bar=document.createElement('div');bar.className='bar';bar.style.width=(s.xp%100)+'%';p.append(bar);
+  let foot=document.createElement('div');foot.className='row tiny';let a=document.createElement('span');a.textContent=(s.xp%100)+' / 100 XP';let b=document.createElement('span');b.textContent=(s.xp||0)+' XP total';foot.append(a,b);
+  d.append(top,p,foot);return d;
+ }));
+ const ev=state.events.filter(e=>e.date===today()).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+ $('eventList').replaceChildren(...(ev.length?ev.map(e=>eventNode(e)):[empty('Aucun événement prévu pour aujourd’hui.')]));
+ let next=ev.find(e=>e.time>=new Date().toTimeString().slice(0,5));
+ $('nextEvent').textContent=next?next.time+' · '+next.name+' ('+next.type+')':'Aucune activité à venir aujourd’hui.';
+ $('profileLevel').textContent=level(state.xp);$('profileRank').textContent=rank();$('profileTitle').textContent=level(state.xp)>=26?'Hunter de rang S':level(state.xp)>=11?'Hunter confirmé':'Hunter en éveil';
+ $('profileBar').style.width=(state.xp%100)+'%';$('profileXP').textContent=(state.xp%100)+' / 100 XP · '+state.xp+' XP cumulés';
+ $('pXP').textContent=state.xp;$('pDone').textContent=state.totalDone;$('pDays').textContent=state.history.length+1;
+ $('historyList').replaceChildren(...(state.history.length?state.history.slice(0,14).map(h=>{let p=document.createElement('p');p.className='tiny';p.textContent=h.date+' · '+h.done+' quêtes · '+h.xp+' XP nets · pénalité '+h.penalty+' XP';return p}):[empty('Ton historique apparaîtra ici.')]));
+ $('dateLabel').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ localSave();
 }
-
-if(data.date!==new Date().toDateString()){
-  data.tasks=[];
-  data.date=new Date().toDateString();
-  save();
+function empty(t){let p=document.createElement('div');p.className='empty';p.textContent=t;return p}
+function eventNode(e){let d=document.createElement('div');d.className='event';let n=document.createElement('div');n.className='qname';n.textContent=(e.time?e.time+' · ':'')+e.name;let tag=document.createElement('span');tag.className='tag';tag.textContent=e.type;let b=document.createElement('button');b.className='btn danger';b.textContent='×';b.onclick=()=>removeEvent(e.id);d.append(n,tag,b);return d}
+function persist(){localSave();render();if(user)cloudSave()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+$('addQuest').onclick=addQuest;$('addSkill').onclick=addSkill;$('addEvent').onclick=addEvent;
+$('loginTab').onclick=()=>setAuthMode('login');$('signupTab').onclick=()=>setAuthMode('signup');
+function setAuthMode(m){authMode=m;$('loginTab').classList.toggle('primary',m==='login');$('signupTab').classList.toggle('primary',m==='signup');$('authSubmit').textContent=m==='login'?'Se connecter':'Créer mon compte'}
+function initSupabase(){let c=cfg();if(!c.url||!c.key||!window.supabase)return null;try{return window.supabase.createClient(c.url,c.key)}catch{return null}}
+$('saveConfig').onclick=()=>{localStorage.setItem('system3-url',$('sbUrl').value.trim());localStorage.setItem('system3-key',$('sbKey').value.trim());supa=initSupabase();toast(supa?'Configuration enregistrée.':'URL ou clé invalide.');};
+let c=cfg();$('sbUrl').value=c.url;$('sbKey').value=c.key;supa=initSupabase();
+$('authForm').onsubmit=async e=>{
+ e.preventDefault();supa=initSupabase();if(!supa){$('authMsg').textContent='Configure d’abord Supabase dans la section ci-dessous.';return}
+ $('authSubmit').disabled=true;$('authMsg').textContent='Connexion en cours...';
+ try{
+  let email=$('email').value.trim(),password=$('password').value;
+  let result=authMode==='signup'?await supa.auth.signUp({email,password}):await supa.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(authMode==='signup'&&!result.data.session){$('authMsg').textContent='Compte créé. Vérifie ton e-mail pour confirmer ton adresse, puis connecte-toi.';return}
+  user=result.data.user;await enterApp(true);
+ }catch(err){$('authMsg').textContent=err.message||'Erreur de connexion.'}
+ finally{$('authSubmit').disabled=false}
+};
+async function enterApp(fromAuth=false){
+ $('authView').style.display='none';$('app').style.display='block';$('logoutBtn').style.display='inline-block';
+ $('cloudStatus').textContent='● CLOUD CONNECTÉ';$('cloudStatus').className='status';$('accountLabel').textContent=user?.email||'Compte privé';
+ if(user){await cloudLoad();supa.auth.onAuthStateChange((_event,session)=>{if(!session){user=null;location.reload()}})}
+ render();
 }
-render();
+$('localBtn').onclick=()=>{user=null;$('authView').style.display='none';$('app').style.display='block';$('cloudStatus').textContent='MODE LOCAL';$('accountLabel').textContent='Mode local — données enregistrées dans ce navigateur';$('logoutBtn').style.display='none';render()};
+$('logoutBtn').onclick=async()=>{if(supa&&user)await supa.auth.signOut();location.reload()};
+async function cloudLoad(){
+ try{
+  const {data,error}=await supa.from('hunter_data').select('data').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  if(data?.data){state=data.data;localSave()}else await cloudSave();
+ }catch(e){toast('Sync cloud impossible : '+e.message)}
+}
+async function cloudSave(){
+ if(!supa||!user||syncBusy)return;syncBusy=true;
+ try{const {error}=await supa.from('hunter_data').upsert({user_id:user.id,data:state,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error}
+ catch(e){toast('Erreur de sauvegarde cloud : '+e.message)}
+ finally{syncBusy=false}
+}
+$('syncNow').onclick=async()=>{if(!user)return toast('Tu es en mode local.');await cloudSave();toast('Synchronisation terminée.')};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='system-hunter-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!v.version||!Array.isArray(v.skills)||!Array.isArray(v.daily))throw Error('Format non reconnu');state=v;persist();toast('Sauvegarde importée.')}catch(err){toast('Import impossible : '+err.message)}e.target.value=''};
+$('resetData').onclick=()=>{if(!confirm('Effacer la progression enregistrée pour ce compte/navigateur ?'))return;state=blank();persist();toast('Données réinitialisées.')};
+function tick(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('fr-FR');if(state.day!==today())render()}
+setInterval(tick,1000);tick();
+if(supa){supa.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;enterApp()}})}
+if(!state.skills||!state.daily)state=blank();checkDay();render();
 </script>
 </body>
 </html>
